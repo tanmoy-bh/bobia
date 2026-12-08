@@ -6,7 +6,8 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "photos": "node scripts/encrypt-photos.mjs"
+    "photos": "node scripts/encrypt-photos.mjs",
+    "test": "node --test"
   },
   "devDependencies": {
     "vite": "^5.4.11"

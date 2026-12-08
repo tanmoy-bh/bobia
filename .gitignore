@@ -3,3 +3,6 @@ dist
 .DS_Store
 # unencrypted photos, used only to build public/photos
 photos-src
+
+# local secrets for wrangler pages dev
+.dev.vars

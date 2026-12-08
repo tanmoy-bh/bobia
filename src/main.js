@@ -781,10 +781,27 @@ function loadAllPhotos() {
   return loadPhotos(paths.filter((p) => p?.startsWith('photos/'))).catch(() => {});
 }
 
+// The server's lock screen leaves the passphrase she typed here for this tab
+// (see functions/_middleware.js), so she doesn't have to type it twice.
+function takeHandoff() {
+  let pass = null;
+  try {
+    pass = sessionStorage.getItem('bobia-pass');
+    sessionStorage.removeItem('bobia-pass');
+  } catch {}
+  return pass;
+}
+
 (async () => {
+  const handoff = takeHandoff();
   // the photos need the key from the passphrase, so without it she starts at the gate
-  if (await restore().catch(() => false)) await loadAllPhotos();
-  else if (state.gate) {
+  if ((await restore().catch(() => false)) || (handoff && (await unlock(handoff).catch(() => false)))) {
+    await loadAllPhotos();
+    if (!state.gate) {
+      state.gate = true;
+      save();
+    }
+  } else if (state.gate) {
     state.gate = false;
     save();
   }
